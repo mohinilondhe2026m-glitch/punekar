@@ -41,5 +41,12 @@
             </plugin>
         </plugins>
     </build>
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id> <!-- Match this ID with the settings.xml -->
+            <url>http://13.201.0.245:8081/repository/javapackage1</url>
+        </repository>
+    </distributionManagement>
+</project>
 </project>
 
