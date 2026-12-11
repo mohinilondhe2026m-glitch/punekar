@@ -43,7 +43,7 @@
     <distributionManagement>
         <repository>
             <id>nexus-releases</id> <!-- Match this ID with the settings.xml -->
-            <url>http://13.201.0.245:8081/repository/javapackage1</url>
+            <url>http://13.232.7.45:8081/repository/java-package-practice/</url>
         </repository>
     </distributionManagement>
 </project>
