@@ -18,6 +18,11 @@ pipeline {
                 mavenBuild()  //calling shared library function
             }
         }
+        stage ('publish to nexus') {
+            steps {
+                sh 'mvn deploy'
+            }
+        }
         stage('Post-Build') {
             steps {
                 echo "Build completed successfully."
