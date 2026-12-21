@@ -15,12 +15,12 @@ pipeline {
         }
         stage('Build') {
             steps {
-                mavenBuild()  //calling shared library function
+                 sh 'mvn clean package' 
             }
         }
         stage ('publish to nexus') {
             steps {
-                sh 'mvn deploy'
+                mavenBuild()
             }
         }
         stage('Post-Build') {
