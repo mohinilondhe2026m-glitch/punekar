@@ -3,29 +3,38 @@
 pipeline {
     agent any
     tools {
-        maven 'maven3.9.16'  // Use the Maven tool installed earlier
-        jdk 'java17'        // Use JDK 17
+        maven 'maven3.9.16'
+        jdk 'java17'
     }
     stages {
-        stage('Checkout') {
+        stage ('checkout') {
             steps {
-                // Checkout the project from the 'project-1' branch in your GitHub repository
-                git branch: 'maheshshared', url: 'https://github.com/mohinilondhe2026m-glitch/punekar.git'
+                git branch: 'londhesharedB', url: 'https://github.com/mohinilondhe2026m-glitch/punekar.git'
             }
         }
-        stage('Build') {
-            steps {
-                 sh 'mvn clean package' 
+        stage ('parallel jobs') {
+            parallel {
+                stage ('Build') {
+                    steps {
+                        sh 'mvn clean package'
+                    }
+                }
+                stage ('Unit tests') 
+                    steps {
+                        sh 'echo running unit tests...'
+                    }
+                }
+                stage ('code scan') {
+                    steps {
+                        sh 'echo scanning code..'
+                    }
+                }
             }
-        }
-        stage ('publish to nexus') {
+         }
+        
+        stage ('post-build') {
             steps {
-                mavenBuild()
-            }
-        }
-        stage('Post-Build') {
-            steps {
-                echo "Build completed successfully."
+                echo "Build completed successfully"
             }
         }
     }
