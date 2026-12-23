@@ -19,7 +19,7 @@ pipeline {
                         sh 'mvn clean package'
                     }
                 }
-                stage ('Unit tests') 
+                stage ('Unit tests') { 
                     steps {
                         sh 'echo running unit tests...'
                     }
